@@ -32,7 +32,7 @@
     //3.#.#-release for release (in the unlikely event that happens)
 // this ensures that each version of the script is counted as different
 
-// @version      3.5.8
+// @version      3.5.9-pre1
 
 // @match        *://*.shellshock.io/*
 // @match        *://*.algebra.best/*
@@ -172,7 +172,7 @@ let attemptedInjection = false;
 
     const createStatefarmElement = function (tagName, options) {
         let elem = document.createElement(tagName, options);
-        elem.classList.add('tp-statefarm');
+        elem.classList.add('tp-sfpanel');
         return elem
     }
     // const orig = WebAssembly.instantiateStreaming;
@@ -251,7 +251,7 @@ let attemptedInjection = false;
                 for (let i = 0; i < children.length; i++) {
                     const child = children[i];
                     const classList = Array.from(child.classList);
-                    if (classList.includes('tp-statefarm')
+                    if (classList.includes('tp-sfpanel')
                         || classList.includes('tp-dvfw')
                         || classList.includes("MiniMap")
                         || classList.includes("playerDot")
@@ -285,7 +285,7 @@ let attemptedInjection = false;
            'querySelector': function (item, wasm_str_offset, len) {
                 if (len == 1) { // '*'
                     log("Hooked querySelector", item, wasm_str_offset, len);
-                    let items = document.querySelectorAll("*:not(.tp-statefarm):not(.tp-statefarm *):not(.tp-statefarm > *):not(.tp-statefarm > * *)");
+                    let items = document.querySelectorAll("*:not(.tp-sfpanel):not(.tp-sfpanel *):not(.tp-sfpanel > *):not(.tp-sfpanel > * *)");
                     log("Hooked length:", items.length);
                     return items;
                 };
@@ -368,7 +368,7 @@ let attemptedInjection = false;
 
     log("StateFarm: running (after function)");
     //script info
-    const name = "ЅtateFarm Client";
+    const name = "ЅtаteFarm Client";
     const version = typeof (GM_info) !== 'undefined' ? GM_info.script.version : "3";
     const menuTitle = name + " v" + version;
 
@@ -495,7 +495,7 @@ let attemptedInjection = false;
 
                 const createAndAppendCommitHistoryBox = function(existingContainer) {
                     let commitHistoryBox = createStatefarmElement('div');
-                    commitHistoryBox.className = 'tp-statefarm media-tabs-wrapper box_relative border-blue5 roundme_sm bg_blue6 common-box-shadow ss_margintop_sm';
+                    commitHistoryBox.className = 'tp-sfpanel media-tabs-wrapper box_relative border-blue5 roundme_sm bg_blue6 common-box-shadow ss_margintop_sm';
 
                     let commitHistoryContent = `
                     <div class="media-tab-container display-grid align-items-center gap-sm bg_blue3">
@@ -1299,7 +1299,7 @@ let attemptedInjection = false;
         if (tp.botPanel) { tp.botPanel.dispose() };
 
         tp.mainPanel = new Tweakpane.Pane(); // eslint-disable-line
-        tp.mainPanel.containerElem_.classList.add('tp-statefarm');
+        tp.mainPanel.containerElem_.classList.add('tp-sfpanel');
         tp.mainPanel.hidden = true;
         if (alreadyOpen) tp.mainPanel.hidden = false;
 
